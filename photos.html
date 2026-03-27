@@ -1,0 +1,157 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Photos</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap");
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Nunito", "Trebuchet MS", sans-serif;
+      color: #1f2331;
+      background:
+        radial-gradient(circle at 14% 20%, rgba(255, 255, 255, 0.42) 0 8px, transparent 9px),
+        radial-gradient(circle at 86% 70%, rgba(255, 255, 255, 0.3) 0 9px, transparent 10px),
+        linear-gradient(120deg, #f5d7f3 0%, #d5e5fb 55%, #f7ecc7 100%);
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .backBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 0;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      color: #311b38;
+      background: linear-gradient(135deg, #ff99d6, #ffc6e8);
+      box-shadow: 0 10px 20px rgba(50, 25, 41, 0.2);
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(24px, 5vw, 36px);
+      font-weight: 900;
+      text-align: center;
+      flex: 1;
+    }
+
+    .spacer {
+      width: 96px;
+      height: 1px;
+      flex: 0 0 auto;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 22px rgba(25, 22, 35, 0.16);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .caption {
+      padding: 8px 10px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: rgba(31, 35, 49, 0.84);
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 12px 10px 20px; }
+      .top { margin-bottom: 10px; }
+      .backBtn { padding: 9px 12px; font-size: 13px; }
+      .spacer { width: 82px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .card img { height: 185px; }
+      .caption { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <a class="backBtn" id="backBtn" href="../?open=1">&larr; Back</a>
+      <h1 class="title">Our Sweet Memories</h1>
+      <span class="spacer" aria-hidden="true"></span>
+    </div>
+
+    <section class="gallery" aria-label="Photo gallery">
+      <article class="card"><img src="photo-01.png" alt="Memory photo 1" loading="lazy" /><div class="caption">Photo 1</div></article>
+      <article class="card"><img src="photo-02.jpg" alt="Memory photo 2" loading="lazy" /><div class="caption">Photo 2</div></article>
+      <article class="card"><img src="photo-03.jpg" alt="Memory photo 3" loading="lazy" /><div class="caption">Photo 3</div></article>
+      <article class="card"><img src="photo-04.jpg" alt="Memory photo 4" loading="lazy" /><div class="caption">Photo 4</div></article>
+      <article class="card"><img src="photo-05.jpg" alt="Memory photo 5" loading="lazy" /><div class="caption">Photo 5</div></article>
+      <article class="card"><img src="photo-06.jpg" alt="Memory photo 6" loading="lazy" /><div class="caption">Photo 6</div></article>
+      <article class="card"><img src="photo-07.jpg" alt="Memory photo 7" loading="lazy" /><div class="caption">Photo 7</div></article>
+      <article class="card"><img src="photo-08.jpg" alt="Memory photo 8" loading="lazy" /><div class="caption">Photo 8</div></article>
+      <article class="card"><img src="photo-09.jpg" alt="Memory photo 9" loading="lazy" /><div class="caption">Photo 9</div></article>
+      <article class="card"><img src="photo-10.jpg" alt="Memory photo 10" loading="lazy" /><div class="caption">Photo 10</div></article>
+      <article class="card"><img src="photo-11.jpg" alt="Memory photo 11" loading="lazy" /><div class="caption">Photo 11</div></article>
+      <article class="card"><img src="photo-12.jpg" alt="Memory photo 12" loading="lazy" /><div class="caption">Photo 12</div></article>
+      <article class="card"><img src="photo-13.jpg" alt="Memory photo 13" loading="lazy" /><div class="caption">Photo 13</div></article>
+      <article class="card"><img src="photo-14.jpg" alt="Memory photo 14" loading="lazy" /><div class="caption">Photo 14</div></article>
+      <article class="card"><img src="photo-15.jpg" alt="Memory photo 15" loading="lazy" /><div class="caption">Photo 15</div></article>
+      <article class="card"><img src="photo-16.jpg" alt="Memory photo 16" loading="lazy" /><div class="caption">Photo 16</div></article>
+      <article class="card"><img src="photo-17.jpg" alt="Memory photo 17" loading="lazy" /><div class="caption">Photo 17</div></article>
+    </section>
+  </main>
+  <script>
+    const backBtn = document.getElementById("backBtn");
+
+    backBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      try {
+        if (document.referrer) {
+          const previous = new URL(document.referrer);
+          if (previous.origin === window.location.origin) {
+            previous.search = "?open=1";
+            window.location.href = previous.toString();
+            return;
+          }
+        }
+      } catch (_) {
+        // Use static fallback when referrer cannot be parsed.
+      }
+
+      window.location.href = backBtn.getAttribute("href") || "../?open=1";
+    });
+  </script>
+</body>
+</html>

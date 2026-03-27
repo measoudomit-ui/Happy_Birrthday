@@ -1,0 +1,1112 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Birthday Surprise</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Playfair+Display:wght@700&display=swap");
+
+    :root {
+      --ink: #1f2331;
+      --pink: #f789cc;
+      --blue: #89cff7;
+      --gold: #f8d982;
+      --panel: rgba(255, 255, 255, 0.86);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Nunito", "Trebuchet MS", sans-serif;
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.45) 0 7px, transparent 8px),
+        radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.35) 0 8px, transparent 9px),
+        linear-gradient(115deg, #f4d4f3 0%, #d6e5fb 58%, #f6ebc5 100%);
+    }
+
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-heart {
+      position: absolute;
+      left: var(--left, 50%);
+      bottom: -14%;
+      width: var(--size, 20px);
+      height: var(--size, 20px);
+      background: var(--color, rgba(255, 165, 212, 0.8));
+      transform: rotate(45deg);
+      opacity: 0;
+      filter: drop-shadow(0 8px 12px rgba(35, 28, 45, 0.14));
+      animation: riseHeart var(--dur, 11s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .bg-heart::before,
+    .bg-heart::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .bg-heart::before {
+      left: -50%;
+      top: 0;
+    }
+
+    .bg-heart::after {
+      left: 0;
+      top: -50%;
+    }
+
+    @keyframes riseHeart {
+      0% {
+        opacity: 0;
+        transform: translateY(0) rotate(45deg) scale(0.72);
+      }
+
+      10% {
+        opacity: 0.46;
+      }
+
+      50% {
+        transform: translateY(-50vh) translateX(10px) rotate(45deg) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-120vh) translateX(-10px) rotate(45deg) scale(1.2);
+      }
+    }
+
+    .openBtn {
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #2e1230;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff8fd1, #ffbde5);
+      box-shadow: 0 14px 30px rgba(76, 33, 63, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .openBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(76, 33, 63, 0.3);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 16px;
+      background: rgba(10, 8, 18, 0.34);
+      z-index: 90;
+      overflow-y: auto;
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(90vw, 760px);
+      border-radius: 30px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 26px 60px rgba(26, 24, 37, 0.23);
+      position: relative;
+      overflow: hidden;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      animation: popIn 0.36s ease-out;
+    }
+
+    .modal-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 14px;
+      background: linear-gradient(90deg, #f78bcb, #89cdf8, #f5d37e);
+    }
+
+    .closeBtn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      line-height: 1;
+      color: #283045;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 8px 16px rgba(32, 28, 46, 0.18);
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .closeBtn:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-body {
+      text-align: center;
+      color: var(--ink);
+      padding: 30px 22px 26px;
+      position: relative;
+      min-height: 500px;
+    }
+
+    .wishBtn {
+      position: absolute;
+      right: 22px;
+      bottom: 24px;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #2d1c35;
+      background: linear-gradient(135deg, #ff99d6, #ffbfe5);
+      box-shadow: 0 10px 20px rgba(68, 34, 58, 0.24);
+      cursor: pointer;
+      z-index: 7;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .wishBtn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(68, 34, 58, 0.28);
+    }
+
+    .wishBtn:active {
+      transform: translateY(1px);
+    }
+
+    .photo-frame {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      width: 96px;
+      height: 120px;
+      border-radius: 14px;
+      padding: 4px;
+      background: linear-gradient(160deg, #ffffff, #fbe3f2);
+      box-shadow: 0 12px 24px rgba(29, 28, 39, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      z-index: 7;
+      overflow: hidden;
+      transform-origin: center bottom;
+      animation: photoFloat 3.2s ease-in-out infinite;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+      cursor: pointer;
+    }
+
+    .photo-frame.pop {
+      transform: scale(1.08);
+      box-shadow: 0 16px 26px rgba(29, 28, 39, 0.28);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    @keyframes photoFloat {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .mini-tag {
+      width: fit-content;
+      margin: 0 auto 16px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(32, 37, 49, 0.08);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(27, 24, 36, 0.08);
+      position: relative;
+      z-index: 4;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(34px, 5.8vw, 58px);
+      line-height: 1.04;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .accent-text {
+      display: inline-block;
+      font-family: "Playfair Display", "Times New Roman", serif;
+      background: linear-gradient(90deg, #f287cc, #7ca9f3, #f2b14f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 16px auto 0;
+      max-width: 500px;
+      font-size: clamp(18px, 2vw, 28px);
+      line-height: 1.4;
+      font-weight: 700;
+      color: rgba(33, 36, 49, 0.88);
+      position: relative;
+      z-index: 4;
+    }
+
+    .strong-line {
+      margin: 8px auto 0;
+      max-width: 500px;
+      font-size: clamp(18px, 2.2vw, 31px);
+      line-height: 1.4;
+      font-weight: 900;
+      color: rgba(22, 24, 34, 0.95);
+      position: relative;
+      z-index: 4;
+    }
+
+    .kh-line {
+      margin: 10px 0 0;
+      font-size: clamp(15px, 1.6vw, 22px);
+      font-weight: 800;
+      color: #4a2d51;
+      position: relative;
+      z-index: 4;
+    }
+
+    .float-heart {
+      position: absolute;
+      font-size: 42px;
+      opacity: 0.28;
+      animation: drift 6.4s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .float-heart.h1 {
+      top: 18%;
+      left: 13%;
+    }
+
+    .float-heart.h2 {
+      top: 22%;
+      right: 12%;
+      animation-delay: 1s;
+    }
+
+    .float-heart.h3 {
+      bottom: 18%;
+      right: 18%;
+      animation-delay: 2s;
+    }
+
+    @keyframes drift {
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-12px) scale(1.06);
+      }
+    }
+
+    .balloon-group {
+      position: absolute;
+      width: 188px;
+      height: 294px;
+      top: 210px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .balloon-group.left {
+      left: 40px;
+    }
+
+    .balloon-group.right {
+      right: 40px;
+    }
+
+    .balloon {
+      position: absolute;
+      border-radius: 50%;
+      box-shadow: inset -9px -12px 0 rgba(255, 255, 255, 0.22);
+      animation: bob 4.5s ease-in-out infinite;
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 11px solid currentColor;
+      color: inherit;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 6px);
+      width: 2px;
+      height: 110px;
+      transform: translateX(-50%);
+      background: rgba(125, 125, 125, 0.36);
+    }
+
+    .pink-big {
+      width: 78px;
+      height: 102px;
+      background: var(--pink);
+      color: #f490ca;
+      left: 18px;
+      top: 14px;
+    }
+
+    .pink-small {
+      width: 56px;
+      height: 70px;
+      background: #f4a7d3;
+      color: #f4a7d3;
+      left: 26px;
+      top: 106px;
+      animation-delay: 0.6s;
+    }
+
+    .gold-balloon {
+      width: 62px;
+      height: 82px;
+      background: var(--gold);
+      color: #efd78e;
+      left: 78px;
+      top: 56px;
+      animation-delay: 1.2s;
+    }
+
+    .blue-big {
+      width: 86px;
+      height: 108px;
+      background: var(--blue);
+      color: #8ecff3;
+      left: 82px;
+      top: 14px;
+      animation-delay: 0.3s;
+    }
+
+    .blue-small {
+      width: 60px;
+      height: 76px;
+      background: #8bd0f3;
+      color: #8bd0f3;
+      left: 32px;
+      top: 96px;
+      animation-delay: 0.95s;
+    }
+
+    @keyframes bob {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-11px);
+      }
+    }
+
+    .cake-wrap {
+      margin-top: 18px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 4;
+      transform: scale(0.9);
+      transform-origin: center top;
+    }
+
+    .cake {
+      width: 260px;
+      height: 188px;
+      position: relative;
+      filter: drop-shadow(0 16px 24px rgba(25, 20, 31, 0.22));
+      animation: cakeFloat 2.6s ease-in-out infinite;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .cake::after {
+      content: "";
+      position: absolute;
+      left: 126px;
+      bottom: 180px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(120, 120, 120, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      filter: blur(0.2px);
+      transform: translateY(0) scale(0.8);
+    }
+
+    @keyframes cakeFloat {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .plate {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 242px;
+      height: 18px;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      background: rgba(30, 27, 41, 0.13);
+    }
+
+    .tier {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid rgba(36, 23, 38, 0.08);
+    }
+
+    .tier-bottom {
+      width: 214px;
+      height: 74px;
+      bottom: 15px;
+      border-radius: 22px 22px 16px 16px;
+      background: linear-gradient(180deg, #ffc1df, #ff8fc4);
+    }
+
+    .tier-top {
+      width: 160px;
+      height: 56px;
+      bottom: 78px;
+      border-radius: 18px 18px 14px 14px;
+      background: linear-gradient(180deg, #d9f1ff, #7ccaf6);
+    }
+
+    .icing {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 174px;
+      height: 24px;
+      bottom: 121px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #ffe5f4);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .drip {
+      position: absolute;
+      width: 16px;
+      background: linear-gradient(180deg, #ffffff, #ffe5f4);
+      border-radius: 0 0 11px 11px;
+      bottom: 111px;
+    }
+
+    .d1 {
+      left: 82px;
+      height: 22px;
+    }
+
+    .d2 {
+      left: 118px;
+      height: 31px;
+    }
+
+    .d3 {
+      left: 153px;
+      height: 20px;
+    }
+
+    .candle {
+      position: absolute;
+      bottom: 146px;
+      width: 10px;
+      height: 34px;
+      border-radius: 10px;
+      background: repeating-linear-gradient(90deg, #ffffff 0 3px, #ff86cd 3px 6px);
+      box-shadow: 0 6px 12px rgba(34, 22, 35, 0.2);
+    }
+
+    .candle.c1 {
+      left: 104px;
+    }
+
+    .candle.c2 {
+      left: 124px;
+      height: 40px;
+    }
+
+    .candle.c3 {
+      left: 145px;
+    }
+
+    .flame {
+      position: absolute;
+      width: 15px;
+      height: 20px;
+      border-radius: 60% 60% 50% 50%;
+      background: radial-gradient(circle at 40% 28%, #fff8b6, #ff9b3f 64%);
+      transform-origin: center bottom;
+      filter: drop-shadow(0 8px 13px rgba(255, 163, 77, 0.45));
+      animation: flicker 0.16s infinite alternate, glow 1.1s ease-in-out infinite;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .flame.f1 {
+      left: 102px;
+      bottom: 177px;
+    }
+
+    .flame.f2 {
+      left: 122px;
+      bottom: 183px;
+      animation-delay: 0.08s;
+    }
+
+    .flame.f3 {
+      left: 143px;
+      bottom: 177px;
+      animation-delay: 0.14s;
+    }
+
+    .cake.blown .flame {
+      opacity: 0;
+      animation: none;
+      transform: scale(0.6);
+    }
+
+    .cake.blown::after {
+      animation: smokeUp 0.9s ease-out forwards;
+    }
+
+    @keyframes smokeUp {
+      0% {
+        opacity: 0.05;
+        transform: translateY(0) scale(0.8);
+      }
+
+      15% {
+        opacity: 0.65;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-34px) scale(2.3);
+      }
+    }
+
+    @keyframes flicker {
+      from {
+        transform: rotate(-5deg) scale(0.96);
+      }
+
+      to {
+        transform: rotate(5deg) scale(1.06);
+      }
+    }
+
+    @keyframes glow {
+      0%,
+      100% {
+        filter: drop-shadow(0 7px 10px rgba(255, 163, 77, 0.34));
+      }
+
+      50% {
+        filter: drop-shadow(0 11px 16px rgba(255, 163, 77, 0.58));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .bg-heart {
+        opacity: 0.34;
+      }
+
+      .modal {
+        padding: 0;
+        place-items: stretch;
+      }
+
+      .modal-card {
+        width: 100vw;
+        min-height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: 0;
+      }
+
+      .modal-card::before {
+        height: 10px;
+      }
+
+      .closeBtn {
+        top: calc(10px + env(safe-area-inset-top));
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        font-size: 24px;
+      }
+
+      .openBtn {
+        font-size: 15px;
+        padding: 11px 14px;
+      }
+
+      .card-body {
+        min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        padding: calc(20px + env(safe-area-inset-top)) 13px calc(14px + env(safe-area-inset-bottom));
+      }
+
+      .wishBtn {
+        right: 10px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .photo-frame {
+        left: 10px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        width: 82px;
+        height: 104px;
+      }
+
+      .mini-tag {
+        max-width: 100%;
+        font-size: 12px;
+        padding: 7px 10px;
+      }
+
+      .title {
+        font-size: clamp(30px, 11vw, 44px);
+      }
+
+      .lead {
+        margin-top: 10px;
+        font-size: clamp(15px, 5.7vw, 22px);
+        line-height: 1.35;
+      }
+
+      .strong-line {
+        margin-top: 6px;
+        font-size: clamp(15px, 5.8vw, 24px);
+      }
+
+      .kh-line {
+        margin-top: 8px;
+        font-size: clamp(13px, 4.6vw, 18px);
+      }
+
+      .float-heart {
+        font-size: 30px;
+        opacity: 0.18;
+      }
+
+      .balloon-group {
+        display: block;
+        top: 238px;
+        transform: scale(0.58);
+        transform-origin: top center;
+        opacity: 0.86;
+      }
+
+      .balloon-group.left {
+        left: -56px;
+      }
+
+      .balloon-group.right {
+        right: -56px;
+      }
+
+      .balloon::after {
+        height: 84px;
+      }
+
+      .cake-wrap {
+        margin-top: 10px;
+        transform: scale(0.7);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .bg-heart {
+        opacity: 0.3;
+      }
+
+      .card-body {
+        padding: calc(16px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom));
+      }
+
+      .openBtn {
+        font-size: 14px;
+        padding: 10px 12px;
+      }
+
+      .closeBtn {
+        width: 34px;
+        height: 34px;
+        font-size: 21px;
+      }
+
+      .mini-tag {
+        font-size: 11px;
+        line-height: 1.25;
+      }
+
+      .title {
+        font-size: clamp(28px, 10.4vw, 36px);
+      }
+
+      .lead {
+        font-size: clamp(14px, 4.9vw, 18px);
+      }
+
+      .strong-line {
+        font-size: clamp(14px, 5.2vw, 19px);
+      }
+
+      .kh-line {
+        font-size: clamp(12px, 4.5vw, 15px);
+      }
+
+      .float-heart.h3 {
+        display: none;
+      }
+
+      .balloon-group {
+        top: 214px;
+        transform: scale(0.47);
+        opacity: 0.78;
+      }
+
+      .balloon-group.left {
+        left: -78px;
+      }
+
+      .balloon-group.right {
+        right: -78px;
+      }
+
+      .balloon::after {
+        height: 66px;
+      }
+
+      .cake-wrap {
+        transform: scale(0.64);
+        margin-top: 4px;
+      }
+
+      .wishBtn {
+        right: 8px;
+        font-size: 12px;
+        padding: 9px 10px;
+      }
+
+      .photo-frame {
+        left: 8px;
+        width: 76px;
+        height: 96px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-heart {
+        animation: none;
+        opacity: 0.22;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-hearts" aria-hidden="true">
+    <span class="bg-heart" style="--left: 8%; --size: 16px; --dur: 12s; --delay: 0s; --color: rgba(255, 181, 219, 0.75);"></span>
+    <span class="bg-heart" style="--left: 22%; --size: 24px; --dur: 11s; --delay: 1.3s; --color: rgba(255, 150, 205, 0.7);"></span>
+    <span class="bg-heart" style="--left: 36%; --size: 14px; --dur: 10s; --delay: 2.4s; --color: rgba(255, 235, 166, 0.7);"></span>
+    <span class="bg-heart" style="--left: 51%; --size: 22px; --dur: 12.8s; --delay: 0.6s; --color: rgba(169, 211, 255, 0.75);"></span>
+    <span class="bg-heart" style="--left: 67%; --size: 18px; --dur: 11.6s; --delay: 2s; --color: rgba(255, 176, 214, 0.72);"></span>
+    <span class="bg-heart" style="--left: 80%; --size: 26px; --dur: 12.2s; --delay: 3.2s; --color: rgba(165, 210, 252, 0.72);"></span>
+    <span class="bg-heart" style="--left: 90%; --size: 17px; --dur: 10.6s; --delay: 1.8s; --color: rgba(248, 225, 151, 0.74);"></span>
+  </div>
+
+  <button class="openBtn" id="open">Click for Surprise 💌</button>
+
+  <div class="modal" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Birthday surprise">
+      <button class="closeBtn" id="closeBtn" aria-label="Close surprise">✕</button>
+      <div class="card-body">
+        <div class="float-heart h1">💗</div>
+        <div class="float-heart h2">💛</div>
+        <div class="float-heart h3">💙</div>
+
+        <div class="mini-tag">🎀 Special Day · 🎂 Birthday · ✨ Love</div>
+        <h1 class="title">
+          Happy<br />
+          <span class="accent-text">Birthday My Princess</span> ❤️
+        </h1>
+        <p class="lead">
+          Today is all about you. Thank you for being my happiness, and my favorite person. 🌷
+        </p>
+        <p class="lead">The ជូនចំពោះព្រះនាងតូច របស់បង....</p>
+        <p class="lead">រីករាយថ្ងៃកំណើតអូនសុជាតាដ៏ស្រស់ស្អាត គួរឲស្រលាញ់ ស្រស់ស្អាត និងយកចិត្តទុកដាក់បំផុតរបស់បង!! បងស្រលាញ់អូនខ្លាំងណាស់ ហើយបងនឹងគាំទ្រអូនពីចម្ងាយ។ បងដឹងថាអូនបានឆ្លងកាត់ការលំបាករបស់អូន ប៉ុន្តែបងដឹងថាអូននឹងអាចយកឈ្នះវាទាំងអស់បាន! បងមិនអាចស្រមៃថារស់នៅដោយគ្មានអូនបានទេ អូនគឺជាមនុស្សដំបូងគេដែលធ្វើឱ្យបងមានអារម្មណ៍ថាត្រូវបានគេស្រឡាញ់ និងកោតសរសើរ ហើយមិនដែលខកខានក្នុងការធ្វើឱ្យបងញញឹមឡើយចាប់តាំងពីបងបានជួបអូន អូនគឺជាព្រះនាងល្អបំផុតរបស់បង! រីករាយថ្ងៃកំណើតម្តងទៀតណា បងស្រលាញ់អូនខ្លាំងណាស់ <33 </p>
+        <p class="strong-line">I love you so much, now and always. 💖</p>
+        <br>
+        <!-- <p class="kh-line">🎂 នំ cake with ភ្លើងទៀន for you</p> -->
+
+        <div class="balloon-group left" aria-hidden="true">
+          <div class="balloon pink-big"></div>
+          <div class="balloon pink-small"></div>
+          <div class="balloon gold-balloon"></div>
+        </div>
+        <div class="balloon-group right" aria-hidden="true">
+          <div class="balloon blue-small"></div>
+          <div class="balloon blue-big"></div>
+          <div class="balloon gold-balloon" style="left: 118px; top: 108px;"></div>
+        </div>
+
+        <div class="cake-wrap">
+          <div class="cake" id="cake" role="button" tabindex="0" aria-label="Tap cake to blow out candles">
+            <div class="flame f1"></div>
+            <div class="flame f2"></div>
+            <div class="flame f3"></div>
+            <div class="candle c1"></div>
+            <div class="candle c2"></div>
+            <div class="candle c3"></div>
+            <div class="icing"></div>
+            <div class="drip d1"></div>
+            <div class="drip d2"></div>
+            <div class="drip d3"></div>
+            <div class="tier tier-top"></div>
+            <div class="tier tier-bottom"></div>
+            <div class="plate"></div>
+          </div>
+        </div>
+
+        <button class="wishBtn" id="wishBtn" type="button">Check photo ⭐</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modal");
+    const openBtn = document.getElementById("open");
+    const closeBtn = document.getElementById("closeBtn");
+    const cake = document.getElementById("cake");
+    const wishBtn = document.getElementById("wishBtn");
+    const photoFrame = document.getElementById("photoFrame");
+    const windPhoto = document.getElementById("windPhoto");
+
+    function openModal() {
+      modal.classList.add("open");
+      cake.classList.remove("blown");
+      if (photoFrame) {
+        photoFrame.classList.remove("pop");
+      }
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    function blowCandles() {
+      cake.classList.add("blown");
+    }
+
+    function toSameSitePage(fileName) {
+      if (window.location.origin === "null") {
+        return fileName;
+      }
+
+      const path = window.location.pathname;
+      let baseDir = "/";
+
+      if (path.endsWith("/")) {
+        baseDir = path;
+      } else {
+        const last = path.slice(path.lastIndexOf("/") + 1);
+        baseDir = last.includes(".")
+          ? path.slice(0, path.lastIndexOf("/") + 1)
+          : `${path}/`;
+      }
+
+      return `${window.location.origin}${baseDir}${fileName}`;
+    }
+
+    function uniqueUrls(urls) {
+      const seen = new Set();
+      return urls.filter((url) => {
+        if (!url || seen.has(url)) return false;
+        seen.add(url);
+        return true;
+      });
+    }
+
+    async function firstReachableUrl(candidates) {
+      const urls = uniqueUrls(candidates);
+      for (const url of urls) {
+        try {
+          const response = await fetch(url, { method: "GET", cache: "no-store" });
+          if (response.ok) return url;
+        } catch (_) {
+          // Try next candidate.
+        }
+      }
+      return urls[0] || "";
+    }
+
+    async function setWindPhoto() {
+      const windPhotoCandidates = [
+        toSameSitePage("image/photo-02.jpg"),
+        "image/photo-02.jpg",
+        "./image/photo-02.jpg",
+        toSameSitePage("image/photo-01.png"),
+        "image/photo-01.png",
+        "./image/photo-01.png"
+      ];
+      const bestWindPhoto = await firstReachableUrl(windPhotoCandidates);
+      if (bestWindPhoto && windPhoto) {
+        windPhoto.src = bestWindPhoto;
+      }
+    }
+
+    if (windPhoto) {
+      setWindPhoto();
+    }
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    cake.addEventListener("click", blowCandles);
+    cake.addEventListener("pointerup", blowCandles);
+
+    cake.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        blowCandles();
+      }
+    });
+
+    wishBtn.addEventListener("click", async () => {
+      const photoPageCandidates = [
+        toSameSitePage("photos.html"),
+        "photos.html",
+        "./photos.html",
+        toSameSitePage("image/photos.html"),
+        "image/photos.html",
+        "./image/photos.html"
+      ];
+      const bestPhotoPage = await firstReachableUrl(photoPageCandidates);
+      window.location.href = bestPhotoPage || "photos.html";
+    });
+
+    if (photoFrame) {
+      photoFrame.addEventListener("click", () => {
+        blowCandles();
+        photoFrame.classList.toggle("pop");
+      });
+
+      photoFrame.addEventListener("pointerup", () => {
+        blowCandles();
+      });
+
+      photoFrame.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          blowCandles();
+          photoFrame.classList.toggle("pop");
+        }
+      });
+    }
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("open") === "1") {
+      openModal();
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  </script>
+</body>
+</html>
